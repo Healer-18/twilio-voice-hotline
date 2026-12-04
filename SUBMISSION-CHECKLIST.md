@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 1 | Built with Twilio Conversation Relay (or Agent Connect / Media Streams / Elastic SIP Trunking) | ✅ Done | `src/twiml.js` (`<ConversationRelay>`), `src/relay.js` (WebSocket protocol) |
 | 2 | Real-time interactive voice AI agent, any LLM | ✅ Done | `src/llm.js` (OpenAI-compatible streaming) + deterministic fallback when no key is set |
-| 3 | Public GitHub repo with open-source licence | ✅ Done (see note) | Repo `Healer-18/twilio-voice-hotline`, MIT `LICENSE` — **push status: see below** |
+| 3 | Public GitHub repo with open-source licence | ✅ Done — pushed 2026-12-04 | https://github.com/Healer-18/twilio-voice-hotline — public, MIT `LICENSE`, `main` branch |
 | 4 | Working code, runnable | ✅ Done, tested | `npm test` — 24 tests pass offline (freight, agent, TwiML, HTTP + live WebSocket). Run log: `TEST-LOG.md` |
 | 5 | Architecture diagram | ✅ Done | `docs/architecture.svg` + `docs/ARCHITECTURE.md` |
 | 6 | Demo video script (< 3 min, English) | ✅ Done | `docs/demo-video-script.md` (2 min 30 s, shot-by-shot) |
