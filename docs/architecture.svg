@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker>
+  </defs>
+  <rect width="920" height="520" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#111">Tongtu Voice Hotline — Architecture</text>
+  <text x="460" y="58" text-anchor="middle" font-size="13" fill="#666">Twilio Voice AI Hackathon 2027 · Track 1 · Caller → Conversation Relay → Node.js server</text>
+
+  <!-- boxes -->
+  <g>
+    <rect x="30" y="110" width="170" height="90" rx="10" fill="#eaf2ff" stroke="#0b5fff" stroke-width="1.5"/>
+    <text x="115" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Caller</text>
+    <text x="115" y="163" text-anchor="middle" font-size="12" fill="#444">Any phone (PSTN)</text>
+    <text x="115" y="182" text-anchor="middle" font-size="12" fill="#444">English / Chinese</text>
+
+    <rect x="250" y="110" width="190" height="90" rx="10" fill="#fff4e0" stroke="#e08a00" stroke-width="1.5"/>
+    <text x="345" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Twilio</text>
+    <text x="345" y="163" text-anchor="middle" font-size="12" fill="#444">Phone number</text>
+    <text x="345" y="182" text-anchor="middle" font-size="12" fill="#444">POST /voice → TwiML</text>
+
+    <rect x="490" y="110" width="200" height="90" rx="10" fill="#e8f7ee" stroke="#1d8a4a" stroke-width="1.5"/>
+    <text x="590" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Conversation Relay</text>
+    <text x="590" y="163" text-anchor="middle" font-size="12" fill="#444">Speech-to-text +</text>
+    <text x="590" y="182" text-anchor="middle" font-size="12" fill="#444">text-to-speech (Google)</text>
+
+    <rect x="740" y="110" width="150" height="90" rx="10" fill="#f3e8ff" stroke="#7a3fd1" stroke-width="1.5"/>
+    <text x="815" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Node.js server</text>
+    <text x="815" y="163" text-anchor="middle" font-size="12" fill="#444">Express + ws</text>
+    <text x="815" y="182" text-anchor="middle" font-size="12" fill="#444">/voice · /ws · /simulate</text>
+  </g>
+  <!-- top flow arrows -->
+  <line x1="200" y1="155" x2="248" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="155" x2="488" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="690" y1="155" x2="738" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="224" y="145" text-anchor="middle" font-size="11" fill="#555">dials</text>
+  <text x="464" y="145" text-anchor="middle" font-size="11" fill="#555">webhook</text>
+  <text x="714" y="145" text-anchor="middle" font-size="11" fill="#555">wss://</text>
+
+  <!-- inside server -->
+  <rect x="490" y="250" width="400" height="220" rx="10" fill="#fafafa" stroke="#999" stroke-width="1.2"/>
+  <text x="690" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#333">Inside the server — facts first, LLM second</text>
+
+  <rect x="510" y="292" width="180" height="64" rx="8" fill="#eaf2ff" stroke="#0b5fff"/>
+  <text x="600" y="316" text-anchor="middle" font-size="13" font-weight="700">Intent router</text>
+  <text x="600" y="336" text-anchor="middle" font-size="11" fill="#444">src/freight.js</text>
+
+  <rect x="710" y="292" width="160" height="64" rx="8" fill="#e8f7ee" stroke="#1d8a4a"/>
+  <text x="790" y="316" text-anchor="middle" font-size="13" font-weight="700">Tracking + quotes</text>
+  <text x="790" y="336" text-anchor="middle" font-size="11" fill="#444">real data · deterministic</text>
+
+  <rect x="510" y="376" width="180" height="64" rx="8" fill="#fff4e0" stroke="#e08a00"/>
+  <text x="600" y="400" text-anchor="middle" font-size="13" font-weight="700">LLM (optional)</text>
+  <text x="600" y="420" text-anchor="middle" font-size="11" fill="#444">OpenAI-compatible · streamed</text>
+
+  <rect x="710" y="376" width="160" height="64" rx="8" fill="#f3e8ff" stroke="#7a3fd1"/>
+  <text x="790" y="400" text-anchor="middle" font-size="13" font-weight="700">DTMF menu</text>
+  <text x="790" y="420" text-anchor="middle" font-size="11" fill="#444">1 track · 2 quote · 3 human</text>
+
+  <line x1="690" y1="324" x2="708" y2="324" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="600" y1="356" x2="600" y2="374" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="292" font-size="11" fill="#555"></text>
+
+  <!-- return path -->
+  <line x1="815" y1="200" x2="815" y2="248" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="830" y="228" font-size="11" fill="#555">text tokens → speech</text>
+
+  <!-- bottom notes -->
+  <text x="30" y="500" font-size="12" fill="#555">Rule: the LLM never invents a tracking status or a price — facts always come from the deterministic core. No LLM key → safe fallback, still tracks / quotes / books, $0.</text>
+</svg>

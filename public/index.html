@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tongtu Voice Hotline — AI phone agent</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#1a1a1a;line-height:1.55}
+  h1{font-size:28px;margin-bottom:4px}.sub{color:#555;margin-top:0}
+  code{background:#f2f2f2;padding:2px 6px;border-radius:4px}
+  .card{border:1px solid #ddd;border-radius:12px;padding:16px 20px;margin:16px 0}
+  input,button{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid #ccc}
+  input{width:70%}button{background:#0b5fff;color:#fff;border-color:#0b5fff;cursor:pointer}
+  #log{white-space:pre-wrap;background:#fafafa;border:1px solid #eee;border-radius:8px;padding:12px;min-height:120px}
+</style>
+</head>
+<body>
+<h1>📞 Tongtu Voice Hotline</h1>
+<p class="sub">AI phone agent for Jiangxi Tongtu Supply Chain — tracking, quotes &amp; bookings over a real phone call (Twilio Conversation Relay, Track 1).</p>
+<div class="card">
+  <b>Try the agent here (no phone needed)</b>
+  <p>Type what a caller would say — e.g. <code>Where is shipment TT250001?</code> or <code>Quote Shanghai to Los Angeles, ocean, one 40HQ</code>.</p>
+  <input id="q" placeholder="Say something…" autocomplete="off">
+  <button id="send">Send</button>
+  <div id="log" style="margin-top:12px">Agent: Hello, this is Tongtu Supply Chain. I can track a shipment, quote ocean or air freight, or start a booking. What do you need today?</div>
+</div>
+<div class="card">
+  <b>For a real call</b>
+  <p>Dial the Twilio number (see README) → the call hits <code>POST /voice</code> → Conversation Relay opens <code>wss://…/ws</code> → this server answers in real time.</p>
+  <p>Demo shipments to try: <code>TT250001</code>–<code>TT250006</code>. Published lanes: Shanghai→Los Angeles (sea/air), Shenzhen→New York, Ningbo→Rotterdam, Guangzhou→Sydney, Shenzhen→Chicago (air).</p>
+  <p>Status: <a href="/health">/health</a> · Code: <a href="https://github.com/Healer-18/twilio-voice-hotline">github.com/Healer-18/twilio-voice-hotline</a></p>
+</div>
+<script>
+const log=document.getElementById('log'),q=document.getElementById('q');
+const hist=[];
+async function send(){
+  const text=q.value.trim(); if(!text) return;
+  log.textContent+='\n\nYou: '+text; q.value='';
+  const r=await fetch('/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,history:hist})});
+  const d=await r.json();
+  log.textContent+='\n\nAgent: '+(d.reply||d.error||'(no reply)');
+  hist.push({role:'user',content:text},{role:'assistant',content:d.reply||''});
+}
+document.getElementById('send').onclick=send;
+q.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+</script>
+</body>
+</html>
